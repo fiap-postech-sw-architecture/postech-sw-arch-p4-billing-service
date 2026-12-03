@@ -17,7 +17,7 @@ dependencies = [
     # Transitiva do starlette; piso explicito pelo advisory de out/2026.
     "anyio>=4.15.1,<5",
     # Mensageria (ADR-036): relay e consumidor sobre RabbitMQ.
-    "pika>=1.4.4,<2",
+    "pika>=1.4.4,<1.5",
     # Contratos das mensagens (copiados do platform em contratos/): o envelope e
     # o dados sao validados na gravacao da outbox e no consumo; o
     # rfc3339-validator liga a checagem de date-time, que o FormatChecker pularia.
