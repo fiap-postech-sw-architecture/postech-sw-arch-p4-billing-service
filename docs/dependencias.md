@@ -2,7 +2,11 @@
 
 > [↑ README](../README.md#cicd)
 
-O Dependabot ([`.github/dependabot.yml`](../.github/dependabot.yml)) abre pull requests para três ecossistemas: `pyproject.toml` e `uv.lock` (uv), as actions dos workflows e as imagens base do `Dockerfile`.
+O agendamento do Dependabot foi encerrado. A [configuração arquivada](../.github/dependabot.yml.disabled) preserva as regras usadas durante a fase 4.
+
+## Configuração usada durante a fase 4
+
+O Dependabot abria pull requests para três ecossistemas: `pyproject.toml` e `uv.lock` (uv), as actions dos workflows e as imagens base do `Dockerfile`.
 
 - **Agenda**: uma vez por semana, às segundas às 06:00 (São Paulo), com no máximo 3 PRs abertos por ecossistema.
 - **Grupos**: patch e minor de cada ecossistema chegam juntos num PR. Major abre PR próprio, para ser lido com o changelog.
@@ -14,7 +18,7 @@ O Dependabot ([`.github/dependabot.yml`](../.github/dependabot.yml)) abre pull r
 - **Python**: no bloco do Docker, major e minor do Python ficam de fora. A versão sobe à mão, de uma vez, em `.python-version`, `UV_PYTHON` e `python-version` dos workflows, `requires-python` e `python_version` (mypy) do `pyproject.toml`, `sonar.python.version` do `sonar-project.properties` e nas duas imagens do `Dockerfile`. Sem isso, o 3.14 → 3.15 chegaria como "minor" e trocaria só a imagem do runtime. O patch não passa pelo Dependabot: vem do rebuild da tag móvel `python:3.14-slim-trixie`.
 - **Checks**: cada PR passa pelos mesmos 9 checks do CI e da varredura de segurança, inclusive o `pip-audit`, o trivy e o gate de cobertura.
 
-Depois do congelamento do código em 06/11/2026:
+O plano de congelamento de 06/11/2026 previa:
 
 - **Limite**: o `open-pull-requests-limit` de cada bloco passa de 3 para 0, e o 3 do teste do `dependabot.yml` (`tests/unitarios/test_scripts_ci.py`) muda junto.
 - **O que o 0 desliga**: só as atualizações de versão. Os PRs de segurança do Dependabot, habilitados no repositório, não entram no limite e seguem abrindo.

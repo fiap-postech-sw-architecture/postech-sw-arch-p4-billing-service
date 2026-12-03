@@ -16,6 +16,8 @@ Consolidado em 2026-10-07: as 98 entradas anteriores estao em `MEMORY.archive.md
 
 ## Recent decisions
 
+- 2026-12-03 - Encerrada a fase 4, a configuração semanal do Dependabot foi arquivada em `.github/dependabot.yml.disabled`. O teste confere a ausência dos dois nomes ativos e preserva as regras da configuração arquivada.
+
 - 2026-12-03 - O Billing mantém o Pika na série 1.4. No PR #51, com a versão 1.5.0, o teste de integração do RabbitMQ encontrou a fila `billing.comandos.dlq` vazia após publicar a mensagem com timestamp inválido. Reavaliar o limite junto com o tratamento dessa mensagem e os tipos da API do Pika.
 
 - 2026-10-24 - README (CI/CD) sem 'protegida desde o primeiro commit': o ruleset da `main` foi criado as 13:50 de 06/10 (`gh api repos/<org>/postech-sw-arch-p4-billing-service/rulesets/24594468`: 9 checks, so squash, sem bypass), depois do `Initial commit` (11:55) e do PR #1 (12:00), e o `git log --first-parent` tem um so commit fora de PR, o `Initial commit`. A frase nova e a mesma nos tres servicos. Contradiz a entrada de 06/10 'Repo criado na fase 4 com branch protection na `main` desde o commit inicial' - PR #33

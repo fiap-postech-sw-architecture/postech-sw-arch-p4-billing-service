@@ -3,7 +3,7 @@ trivy (KSV-0109) ao ConfigMap do ``replica-set.js`` e o relatorio das imagens
 de terceiros, que nunca reprova o job, o registro da saida do pip-audit e do
 trivy no summary, o formato das entradas do ``.gitleaksignore``, os nomes das
 variaveis do ``make kind-deploy``, a guarda de frescor do ``make diff-cover`` e
-o ``dependabot.yml``."""
+o ``dependabot.yml.disabled``."""
 
 from __future__ import annotations
 
@@ -303,9 +303,15 @@ def test_o_security_yml_registra_o_pip_audit_e_o_trivy_no_summary(
     assert titulo in comandos[0].split(ferramenta)[0]
 
 
-def test_dependabot_tem_agenda_prefixo_grupos_e_ignore_de_cada_bloco() -> None:
+def test_dependabot_esta_desativado() -> None:
+    github = RAIZ / ".github"
+    assert not (github / "dependabot.yml").exists()
+    assert not (github / "dependabot.yaml").exists()
+
+
+def test_configuracao_arquivada_do_dependabot_preserva_os_tres_blocos() -> None:
     config = yaml.safe_load(
-        (RAIZ / ".github" / "dependabot.yml").read_text(encoding="utf-8")
+        (RAIZ / ".github" / "dependabot.yml.disabled").read_text(encoding="utf-8")
     )
     agenda = {
         "interval": "weekly",
